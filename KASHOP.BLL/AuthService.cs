@@ -1,4 +1,5 @@
-﻿using KASHOP.DAL.DTO.Requests;
+﻿using KASHOP.BLL.Common;
+using KASHOP.DAL.DTO.Requests;
 using KASHOP.DAL.DTO.Responses;
 using KASHOP.DAL.Models;
 using Mapster;
@@ -32,14 +33,14 @@ namespace KASHOP.BLL
             _emailService = emailService;
         }
 
-        public async Task<(bool Success, List<string> Errors)> RegisterAsync(RegisterRequest request)
+        public async Task<Result<bool>> RegisterAsync(RegisterRequest request)
         {
             var user = request.Adapt<ApplicationUser>();
 
             var result = await _userManger.CreateAsync(user, request.Password);
 
             if (!result.Succeeded)
-                return (false, result.Errors.Select(e => e.Description).ToList());
+                return Result<bool>.Validation(result.Errors.Select(e => e.Description).ToList());
 
             var token = await _userManger.GenerateEmailConfirmationTokenAsync(user);
             var encodedToken = Uri.EscapeDataString(token);
@@ -55,26 +56,26 @@ namespace KASHOP.BLL
 
             await _userManger.AddToRoleAsync(user, "User");
 
-            return (true, []);
+            return Result<bool>.Success(true);
         }
 
-        public async Task<(bool Success, List<string> Errors, LoginResponse Response)> LoginAsync(LoginRequest request)
+        public async Task<Result<LoginResponse>> LoginAsync(LoginRequest request)
         {
             var user = await _userManger.FindByEmailAsync(request.Email);
 
             if (user is null)
-                return (false, ["Invalid Email or Password"], null);
+                return Result<LoginResponse>.UnAuthorized(["Invalid Email or Password"]);
 
             var result = await _signInManager.CheckPasswordSignInAsync(user, request.Password, true);
 
             if (result.IsNotAllowed)
-                return (false, ["Confirm your email"], null);
+                return Result<LoginResponse>.Forbidden(["Confirm your email"]);
 
             if (result.IsLockedOut)
-                return (false, ["Account is locked, try again later"], null);
+                return Result<LoginResponse>.Forbidden(["Account is locked, try again later"]);
 
             if (!result.Succeeded)
-                return (false, ["Invalid Email or Password"], null);
+                return Result<LoginResponse>.UnAuthorized(["Invalid Email or Password"]);
 
             var token = await _tokenService.GenerateJwt(user);
             var response = new LoginResponse()
@@ -82,23 +83,23 @@ namespace KASHOP.BLL
                 Token = token
             };
 
-            return (true, [], response);
+            return Result<LoginResponse>.Success(response);
 
         }
 
-        public async Task<(bool Success, string? Error)> ConfirmEmailAsync(string userId, string token)
+        public async Task<Result<bool>> ConfirmEmailAsync(string userId, string token)
         {
             var user = await _userManger.FindByIdAsync(userId);
 
             if (user is null)
-                return (false, "Invalied confirmation link");
+                return Result<bool>.Validation(["Invalied confirmation link"]);
 
             if (user.EmailConfirmed)
-                return (true, null);
+                return Result<bool>.Success(true);
 
             var result = await _userManger.ConfirmEmailAsync(user, token);
 
-            return result.Succeeded ? (true, null) : (false, "Invalied or expired confirmation link");
+            return result.Succeeded ? Result<bool>.Success(true) : Result<bool>.Validation(["Invalied or expired confirmation link"]);
         }
     }
 }

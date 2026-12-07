@@ -1,4 +1,5 @@
-﻿using KASHOP.DAL.DTO.Requests;
+﻿using KASHOP.BLL.Common;
+using KASHOP.DAL.DTO.Requests;
 using KASHOP.DAL.DTO.Responses;
 using KASHOP.DAL.Models;
 using Microsoft.AspNetCore.Identity;
@@ -13,9 +14,9 @@ namespace KASHOP.BLL
     public interface IAuthService
     {
 
-        Task<(bool Success, List<string> Errors)> RegisterAsync(RegisterRequest request);
-        Task<(bool Success, List<string> Errors, LoginResponse Response)> LoginAsync(LoginRequest request);
-        Task<(bool Success, string? Error)> ConfirmEmailAsync(string userId, string token);
+        Task<Result<bool>> RegisterAsync(RegisterRequest request);
+        Task<Result<LoginResponse>> LoginAsync(LoginRequest request);
+        Task<Result<bool>> ConfirmEmailAsync(string userId, string token);
 
     }
 }

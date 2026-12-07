@@ -1,4 +1,6 @@
-﻿using KASHOP.BLL;
+﻿using KAShop.PL.Extensions;
+using KASHOP.BLL;
+using KASHOP.BLL.Common;
 using KASHOP.DAL.Data;
 using KASHOP.DAL.DTO.Requests;
 using KASHOP.DAL.Models;
@@ -11,7 +13,7 @@ namespace KAShop.PL.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
+    //[Authorize]
     public class CategoriesController : ControllerBase
     {
 
@@ -33,22 +35,32 @@ namespace KAShop.PL.Controllers
         public async Task<IActionResult> GetById(int id, CancellationToken cancellationToken)
         {
             var result = await _service.GetByIdAsync(id, cancellationToken);
-            return result is not null? Ok(result) : BadRequest();
+
+            return result.IsSuccess ? Ok(result.Data) : result.ToErrorResponse();
         }
 
         [HttpPost("")]
         public async Task<IActionResult> Create(CategoryRequest request, CancellationToken cancellationToken)
         {
             var result = await _service.CreateAsync(request, cancellationToken);
-            return result ? Ok() : BadRequest();
+
+            return result.IsSuccess ? Ok() : result.ToErrorResponse();
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
         {
             var result = await _service.DeleteAsync(id, cancellationToken);
-            return result ? NoContent() : BadRequest();
+
+            return result.IsSuccess ? NoContent() : result.ToErrorResponse();
         }
 
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, CategoryRequest request , CancellationToken cancellationToken)
+        {
+            var result = await _service.UpdateAsync(id, request, cancellationToken);
+
+            return result.IsSuccess ? NoContent() : result.ToErrorResponse();
+        }
     }
 }

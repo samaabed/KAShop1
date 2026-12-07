@@ -1,7 +1,10 @@
-﻿using KASHOP.BLL;
+﻿using Azure;
+using KAShop.PL.Extensions;
+using KASHOP.BLL;
 using KASHOP.DAL.DTO.Requests;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace KAShop.PL.Controllers
 {
@@ -19,26 +22,26 @@ namespace KAShop.PL.Controllers
         [HttpPost("Register")]
         public async Task<IActionResult> RegisterAsync(RegisterRequest request)
         {
-            var (sucess, errors) = await _authService.RegisterAsync(request);
+            var result = await _authService.RegisterAsync(request);
 
-            return sucess ? Ok() : BadRequest(new {errors});
+            return result.IsSuccess ? Ok() : result.ToErrorResponse();
         }
 
 
         [HttpPost("Login")]
         public async Task<IActionResult> LoginAsync(LoginRequest request)
         {
-            var (sucess, errors, response) = await _authService.LoginAsync(request);
+            var result = await _authService.LoginAsync(request);
 
-            return sucess ? Ok(response) : BadRequest(new { errors });
+            return result.IsSuccess ? Ok(result.Data) : result.ToErrorResponse();
         }
 
         [HttpGet("confirm-email")]
         public async Task<IActionResult> ConfirmEmail([FromQuery] string userId, [FromQuery] string token)
         {
-            var (success, error) = await _authService.ConfirmEmailAsync(userId, token);
+            var result = await _authService.ConfirmEmailAsync(userId, token);
 
-            return success ? Ok() : BadRequest(new { error });
+            return result.IsSuccess ? Ok() : result.ToErrorResponse();
         }
     }
 }
