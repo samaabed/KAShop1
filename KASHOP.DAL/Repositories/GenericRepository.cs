@@ -8,51 +8,40 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Net.WebRequestMethods;
 
 namespace KASHOP.DAL.Repositories
 {
     public class GenericRepository<T> : IGenericRepository<T> where T : class
     {
         private readonly ApplicationDbContext _context;
+        protected readonly DbSet<T> _dbSet;
 
         public GenericRepository(ApplicationDbContext context)
         {
             _context = context;
+            _dbSet = _context.Set<T>();
+            Console.WriteLine($"created repo for {_dbSet}");
         }
 
         public async Task CreateAsync(T entity, CancellationToken cancellationToken = default)
         {
-            await _context.Set<T>().AddAsync(entity, cancellationToken);
-            await _context.SaveChangesAsync(cancellationToken);
+            await _dbSet.AddAsync(entity, cancellationToken);
         }
 
-        public async Task UpdateAsync(T entity, CancellationToken cancellationToken = default)
+        public void Update(T entity)
         {
-            _context.Set<T>().Update(entity);
-            await _context.SaveChangesAsync(cancellationToken);
+            _dbSet.Update(entity);
         }
 
-        public async Task RemoveAsync(T entity, CancellationToken cancellationToken = default)
+        public void Remove(T entity)
         {
-            _context.Set<T>().Remove(entity);
-            await _context.SaveChangesAsync(cancellationToken);
+            _dbSet.Remove(entity);
         }
 
         public async Task<List<T>> GetAsync(bool track = false, Expression<Func<T, bool>> filter = null, List<Expression<Func<T,object>>> includes = null, CancellationToken cancellationToken = default)
         {
-            IQueryable<T> query = _context.Set<T>().AsQueryable();
-
-            if (!track)
-                query = query.AsNoTracking();
-
-            if (filter is not null)
-                query = query.Where(filter);
-
-            if (includes is not null)
-            {
-                foreach (var include in includes)
-                    query = query.Include(include);
-            }
+            var query = BuildQuery(includes, track, filter);
 
             var entities = await query.ToListAsync(cancellationToken);
             return entities;
@@ -64,9 +53,17 @@ namespace KASHOP.DAL.Repositories
             object>>> includes = null,
             CancellationToken cancellationToken = default)
         {
-            IQueryable<T> query = _context.Set<T>().AsQueryable();
+            var query = BuildQuery(includes, track, filter);
 
-            if (!track)
+            var entity = await query.FirstOrDefaultAsync(filter, cancellationToken);
+            return entity;
+        }
+
+        private IQueryable<T> BuildQuery(List<Expression<Func<T, object>>>? includes = null, bool tracked = true, Expression<Func<T, bool>> filter = null)
+        {
+            IQueryable<T> query = _dbSet;
+
+            if (!tracked)
                 query = query.AsNoTracking();
 
             if (filter is not null)
@@ -75,11 +72,12 @@ namespace KASHOP.DAL.Repositories
             if (includes is not null)
             {
                 foreach (var include in includes)
+                {
                     query = query.Include(include);
+                }
             }
 
-            var entity = await query.FirstOrDefaultAsync(filter, cancellationToken);
-            return entity;
+            return query;
         }
     }
 }

@@ -30,3 +30,37 @@
 2026-12-08 12:02:36 [INF] User b8967290-9db2-4a30-b400-c904eb46a29b registered
 2026-12-08 12:02:36 [INF] HTTP POST /api/Auth/Register responded 200 in 4527.8748 ms
 2026-12-08 12:03:06 [INF] HTTP POST /api/Auth/Login responded 403 in 84.6292 ms
+2026-12-08 12:25:57 [WRN] No store type was specified for the decimal property 'Discount' on entity type 'Product'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-08 12:25:58 [INF] Now listening on: https://localhost:7089
+2026-12-08 12:25:58 [INF] Now listening on: http://localhost:5013
+2026-12-08 12:25:58 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-08 12:25:58 [INF] Hosting environment: Development
+2026-12-08 12:25:58 [INF] Content root path: C:\Users\hp\Documents\BackEnd Projects\apiProjects\KAShopV1\KAShopV1
+2026-12-08 12:25:59 [INF] HTTP GET /swagger/index.html responded 200 in 47.8191 ms
+2026-12-08 12:25:59 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 12.6791 ms
+2026-12-08 12:26:31 [INF] HTTP GET /api/categories responded 200 in 430.6191 ms
+2026-12-08 14:57:38 [WRN] No store type was specified for the decimal property 'Discount' on entity type 'Product'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-08 14:57:39 [INF] Now listening on: https://localhost:7089
+2026-12-08 14:57:39 [INF] Now listening on: http://localhost:5013
+2026-12-08 14:57:39 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-08 14:57:39 [INF] Hosting environment: Development
+2026-12-08 14:57:39 [INF] Content root path: C:\Users\hp\Documents\BackEnd Projects\apiProjects\KAShopV1\KAShopV1
+2026-12-08 14:57:40 [INF] HTTP GET /swagger/index.html responded 200 in 154.4318 ms
+2026-12-08 14:57:41 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 43.4810 ms
+2026-12-08 14:58:04 [INF] HTTP GET /api/categories responded 200 in 577.7430 ms
+2026-12-08 15:05:08 [WRN] No store type was specified for the decimal property 'Discount' on entity type 'Product'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-08 15:05:10 [INF] Now listening on: https://localhost:7089
+2026-12-08 15:05:10 [INF] Now listening on: http://localhost:5013
+2026-12-08 15:05:10 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-08 15:05:10 [INF] Hosting environment: Development
+2026-12-08 15:05:10 [INF] Content root path: C:\Users\hp\Documents\BackEnd Projects\apiProjects\KAShopV1\KAShopV1
+2026-12-08 15:05:10 [INF] HTTP GET /swagger/index.html responded 200 in 99.8956 ms
+2026-12-08 15:05:11 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 25.1489 ms
+2026-12-08 15:05:30 [INF] HTTP GET /api/categories responded 200 in 587.7982 ms
+2026-12-08 15:05:47 [INF] HTTP GET /api/categories/1 responded 200 in 163.4623 ms
+2026-12-08 15:06:11 [INF] HTTP GET /api/categories/1 responded 200 in 46.5241 ms
+2026-12-08 15:06:24 [INF] HTTP GET /api/categories/1 responded 200 in 9.4433 ms
+2026-12-08 15:06:32 [INF] HTTP GET /api/categories/1 responded 200 in 9.2023 ms
+2026-12-08 15:06:46 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-08 15:06:46 [INF] HTTP GET /api/products responded 200 in 161.2273 ms
+2026-12-08 15:07:12 [INF] HTTP GET /api/products responded 200 in 45.7446 ms

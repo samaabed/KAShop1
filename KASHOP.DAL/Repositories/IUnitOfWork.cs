@@ -1,0 +1,17 @@
+﻿using KASHOP.DAL.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace KASHOP.DAL.Repositories
+{
+    public interface IUnitOfWork
+    {
+        IGenericRepository<Category> Categories { get; }
+        IGenericRepository<Product> Products { get; }
+        Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
+
+    }
+}
