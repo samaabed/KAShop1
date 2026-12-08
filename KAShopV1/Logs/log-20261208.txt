@@ -1,0 +1,32 @@
+2026-12-08 11:50:41 [WRN] No store type was specified for the decimal property 'Discount' on entity type 'Product'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-08 11:50:43 [INF] Now listening on: https://localhost:7089
+2026-12-08 11:50:43 [INF] Now listening on: http://localhost:5013
+2026-12-08 11:50:43 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-08 11:50:43 [INF] Hosting environment: Development
+2026-12-08 11:50:43 [INF] Content root path: C:\Users\hp\Documents\BackEnd Projects\apiProjects\KAShopV1\KAShopV1
+2026-12-08 11:50:44 [INF] HTTP GET /swagger/index.html responded 200 in 114.2262 ms
+2026-12-08 11:50:44 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 27.0927 ms
+2026-12-08 11:58:59 [WRN] No store type was specified for the decimal property 'Discount' on entity type 'Product'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-08 11:59:00 [INF] Now listening on: https://localhost:7089
+2026-12-08 11:59:00 [INF] Now listening on: http://localhost:5013
+2026-12-08 11:59:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-08 11:59:00 [INF] Hosting environment: Development
+2026-12-08 11:59:00 [INF] Content root path: C:\Users\hp\Documents\BackEnd Projects\apiProjects\KAShopV1\KAShopV1
+2026-12-08 11:59:01 [INF] HTTP GET /swagger/index.html responded 200 in 163.9158 ms
+2026-12-08 11:59:02 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 35.2166 ms
+2026-12-08 11:59:27 [INF] HTTP POST /api/Auth/Login responded 401 in 935.7361 ms
+2026-12-08 11:59:55 [INF] HTTP POST /api/Auth/Login responded 401 in 257.3436 ms
+2026-12-08 11:59:58 [INF] HTTP POST /api/Auth/Login responded 401 in 256.6523 ms
+2026-12-08 12:00:25 [INF] HTTP POST /api/Auth/Login responded 401 in 256.0342 ms
+2026-12-08 12:00:27 [INF] HTTP POST /api/Auth/Login responded 403 in 187.2504 ms
+2026-12-08 12:01:54 [WRN] No store type was specified for the decimal property 'Discount' on entity type 'Product'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-08 12:01:55 [INF] Now listening on: https://localhost:7089
+2026-12-08 12:01:55 [INF] Now listening on: http://localhost:5013
+2026-12-08 12:01:55 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-08 12:01:55 [INF] Hosting environment: Development
+2026-12-08 12:01:55 [INF] Content root path: C:\Users\hp\Documents\BackEnd Projects\apiProjects\KAShopV1\KAShopV1
+2026-12-08 12:01:56 [INF] HTTP GET /swagger/index.html responded 200 in 154.5325 ms
+2026-12-08 12:01:56 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 35.3065 ms
+2026-12-08 12:02:36 [INF] User b8967290-9db2-4a30-b400-c904eb46a29b registered
+2026-12-08 12:02:36 [INF] HTTP POST /api/Auth/Register responded 200 in 4527.8748 ms
+2026-12-08 12:03:06 [INF] HTTP POST /api/Auth/Login responded 403 in 84.6292 ms

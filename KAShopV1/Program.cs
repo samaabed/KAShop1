@@ -1,5 +1,6 @@
 
 using KAShop.PL.Extensions;
+using KAShop.PL.Handler;
 using KAShop.PL.Utils;
 using KASHOP.BLL;
 using KASHOP.BLL.Extensions;
@@ -14,6 +15,7 @@ using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using Serilog;
 using System.Text;
 
 namespace KAShopV1
@@ -35,7 +37,18 @@ namespace KAShopV1
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
+            builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+            builder.Services.AddProblemDetails();
+            builder.Host.UseSerilog((context, configuration) => 
+            {
+                configuration.ReadFrom.Configuration(context.Configuration);
+            });
+
             var app = builder.Build();
+
+            app.UseSerilogRequestLogging();
+            app.UseExceptionHandler();
+
             app.UseRequestLocalization(app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>().Value);
 
             // Configure the HTTP request pipeline.

@@ -5,6 +5,7 @@ using KASHOP.DAL.Models;
 using Mapster;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
@@ -23,14 +24,21 @@ namespace KASHOP.BLL
         private readonly ITokenService _tokenService;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly IEmailService _emailService;
+        private readonly ILogger<AuthService> _logger;
 
-        public AuthService(UserManager<ApplicationUser> userManger, IConfiguration configuration, ITokenService tokenService, SignInManager<ApplicationUser> signInManager, IEmailService emailService)
+        public AuthService(UserManager<ApplicationUser> userManger,
+            IConfiguration configuration,
+            ITokenService tokenService,
+            SignInManager<ApplicationUser> signInManager,
+            IEmailService emailService,
+            ILogger<AuthService> logger)
         {
             _userManger = userManger;
             _configuration = configuration;
             _tokenService = tokenService;
             _signInManager = signInManager;
             _emailService = emailService;
+            _logger = logger;
         }
 
         public async Task<Result<bool>> RegisterAsync(RegisterRequest request)
@@ -56,6 +64,8 @@ namespace KASHOP.BLL
 
             await _userManger.AddToRoleAsync(user, "User");
 
+            _logger.LogInformation("User {UserId} registered", user.Id);
+
             return Result<bool>.Success(true);
         }
 
@@ -64,7 +74,11 @@ namespace KASHOP.BLL
             var user = await _userManger.FindByEmailAsync(request.Email);
 
             if (user is null)
+            {
+                _logger.LogWarning("Login failed: email not found {Email}", request.Email);
                 return Result<LoginResponse>.UnAuthorized(["Invalid Email or Password"]);
+            }
+                
 
             var result = await _signInManager.CheckPasswordSignInAsync(user, request.Password, true);
 
@@ -98,6 +112,8 @@ namespace KASHOP.BLL
                 return Result<bool>.Success(true);
 
             var result = await _userManger.ConfirmEmailAsync(user, token);
+
+            _logger.LogInformation("User {UserId} confirmed email", userId);
 
             return result.Succeeded ? Result<bool>.Success(true) : Result<bool>.Validation(["Invalied or expired confirmation link"]);
         }
